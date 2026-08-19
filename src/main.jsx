@@ -8,8 +8,7 @@ createRoot(document.getElementById('root')).render( // root mengacu pada index.h
   <StrictMode>
     <TugasProvider>
     <App /> 
+    
     </TugasProvider>
-    {/* tampilan utama vite, kalau di-comment, dia akan lgsg ngilang/blank */}
-{/* <p> hiiiii</p> */}
   </StrictMode>,
 )

@@ -9,7 +9,7 @@ export function TugasProvider({ children }) {
   const [tugas, setTugas] = useState([
     {id: 1, teks: "Belajar React"},
     {id: 2, teks: "Ngoding CRUD"},
-    {id: 3, teks: "Ngoding CRUD"},
+    {id: 3, teks: "Ngoding"},
 
   ])
 
@@ -39,12 +39,14 @@ export function TugasProvider({ children }) {
   }
 
   function batalEdit() {
-    setEditId(null)
+    setEditTeks(null)
+    setEditTeks("")
+
   }
 
     function mulaiEdit(item){
         setEditId(item.id)
-        setEditText(item.text)
+        setEditTeks(item.teks)
       }
 
 
@@ -70,10 +72,10 @@ return (
         simpanEdit,
         batalEdit,
         hapus,
-        nilaiKu: 10,
-
+        nilaiKu:10
     }}
     >
+      {children}
 
     </TugasContext.Provider>
 

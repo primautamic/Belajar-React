@@ -3,16 +3,16 @@ import { TugasContext } from '../context/TugasContext.js'
 
 
 function TugasItem({item}) {
-    const {
+  const {
   editId, 
   editTeks,
   setEditTeks, 
   mulaiEdit,
   batalEdit,
   hapus
-}} {
-
+  } = useContext(TugasContext)
   const isEditing = editId === item.id
+
 
   return (
     <li className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm border border-gray-100 transition hover:shadow-md">
@@ -21,7 +21,7 @@ function TugasItem({item}) {
           <input
             value={editTeks}
             onChange={(e) => setEditTeks(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && onSimpan(item.id)}
+            onKeyDown={(e) => e.key === 'Enter' && simpanEdit(item.id)}
             className="flex-1 px-3 py-2 rounded-lg border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
             autoFocus
           />
@@ -56,7 +56,7 @@ function TugasItem({item}) {
         </>
       )}
     </li>
-  )
+  );
 }
 
 export default TugasItem
